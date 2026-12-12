@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="style.css">
 <style>
 
-/* ════════ PEEKING DOG (top-level, not nested in .page) ════════ */
+/* ════════ PEEKING DOG (top-level right, not nested in .page) ════════ */
 .peeking-dog {
   position: fixed;
   top: -60px;
@@ -32,6 +32,24 @@
 }
 
 @keyframes dog-peek {
+  0%   { top: -60px; }
+  100% { top: 30px; }
+}
+
+/* ════════ Marcel (top-level left, not nested in .page) ════════ */
+.peeking-marcel {
+  position: fixed;
+  top: -60px;
+  left: 20px;
+  width: 70px;
+  z-index: 9999;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.35));
+  animation: marcel-peek 2.4s ease-in-out infinite alternate;
+  animation-delay: .5s;
+}
+
+@keyframes marcel-peek {
   0%   { top: -60px; }
   100% { top: 30px; }
 }
@@ -405,6 +423,7 @@ a.fixed-throne:hover img {
 <body>
 
 <a href="secret/badart.html"><img src="secret/sideeye3.png" alt="" class="peeking-dog" aria-hidden="true"></a>
+<a href="secret/recap_choice.html"><img src="secret/marcel.png" alt="" class="peeking-marcel" aria-hidden="true"></a>
 
 <a href="cosmere/cosmere-cipher.html" title="psst… into the Cosmere"><img src="cosmere/brandosando.png" alt="BrandoSando" class="peeking-brando"></a>
 	
