@@ -365,7 +365,9 @@ function renderCards(){
   const gridStyle = ` style="top:${gridTop}%;width:${gridWidth}%${gridHeight != null ? `;height:${gridHeight}%` : ''}"`;
 
 
-  const activePlayers = PLAYERS.filter(p => bingo[p.pid] && Array.isArray(bingo[p.pid].marked));
+  // Skip boards that were opened but never filled in
+  const activePlayers = PLAYERS.filter(p => bingo[p.pid] && Array.isArray(bingo[p.pid].marked)
+    && Array.isArray(bingo[p.pid].cells) && bingo[p.pid].cells.some(c => String(c||'').trim()));
 
   const playerPts = activePlayers.map(p => calcPoints(bingo[p.pid].marked || [12]).total);
   const maxPts = Math.max(...playerPts, 0);

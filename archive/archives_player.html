@@ -200,6 +200,8 @@ function extractPlayerData(json, collectionName, pid){
     const data = raw._data || raw;
     if(!Array.isArray(data.marked)) return null;
     const cells  = Array.isArray(data.cells)  ? data.cells  : Array(GRID_SIZE).fill('');
+    // Board opened but never filled in → treat as no bingo for this book
+    if(!cells.some(c => String(c||'').trim())) return null;
     const marked = data.marked.filter(v=>Number.isInteger(v)&&v>=0&&v<GRID_SIZE);
     return { cells, marked };
   }catch(e){ return null; }
