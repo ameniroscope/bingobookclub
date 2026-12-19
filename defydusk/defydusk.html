@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Defy the Dusk</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
+<style>
+:root{
+  --bg:#1a110d;--panel:#2a1d17;--copper:#a86a3e;--copper-lt:#cfae83;--bronze:#7d5a44;
+  --steel:#9aa0a6;--text:#ebe0ba;--dim:#a08a7a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--text);font-family:'Courier New',Courier,monospace;font-size:16px;
+  background:
+    radial-gradient(ellipse at 20% 0%,#3b2a20 0%,transparent 55%),
+    radial-gradient(ellipse at 90% 100%,#2a1d17 0%,transparent 60%),
+    repeating-linear-gradient(90deg,#00000022 0 1px,transparent 1px 7px),
+    var(--bg);
+}
+header{text-align:center;padding:2rem 1rem .6rem}
+header::after{
+  content:'';display:block;max-width:22rem;height:6px;margin:1rem auto 0;
+  background:linear-gradient(90deg,transparent,var(--copper),var(--steel),var(--copper),transparent);
+  box-shadow:0 1px 0 #000,0 -1px 0 #ffffff14;border-radius:3px;
+}
+.club{font-family:Impact,sans-serif;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--bronze)}
+h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spacing:.06em;margin:.35rem 0 0;font-size:2.2rem;text-transform:uppercase;text-shadow:0 2px 0 #000,0 0 14px #a86a3e44}
+.sub{color:var(--dim);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+
+.wrap{max-width:1100px;margin:0 auto;padding:1rem 1rem 4rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+
+.plate{
+  position:relative;background:linear-gradient(160deg,#3b2a20 0%,#33221a 45%,#1f150f 100%);
+  border:1px solid #000;box-shadow:inset 0 1px 0 #ffffff14,inset 0 -2px 0 #00000080,0 6px 18px #000a;border-radius:4px;padding:1.2rem;
+}
+.plate::before,.plate::after{
+  content:'';position:absolute;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#ecd9c0,#8a5a3e 60%,#2a1d17);box-shadow:0 1px 1px #000;
+}
+.plate::before{top:6px;left:6px}.plate::after{top:6px;right:6px}
+
+.sec{font-family:Impact,sans-serif;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);text-align:center;margin:0 0 1rem;text-shadow:0 1px 0 #000}
+.sec::before,.sec::after{content:'⚙';color:var(--bronze);margin:0 .6rem;font-size:.8rem}
+
+/* map + markers */
+.map-wrap{position:relative;width:100%;border:4px solid #0d0805;border-radius:3px;box-shadow:0 0 0 1px var(--bronze),0 8px 22px #000b;background:#0d0805;overflow:hidden;touch-action:none;user-select:none}
+.map-wrap img{display:block;width:100%;height:auto}
+.map-hint{text-align:center;color:var(--dim);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin-top:.7rem}
+.marker{
+  position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;font-size:1.35rem;
+  filter:drop-shadow(0 2px 3px #000c);cursor:grab;touch-action:none;z-index:5;
+  transition:left .35s ease,top .35s ease;
+}
+.marker.dragging{cursor:grabbing;transition:none;z-index:9}
+.marker .tag{
+  position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;
+  font-family:Impact,sans-serif;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--copper-lt);background:#130d0a;border:1px solid #000;padding:1px 5px;border-radius:2px;
+  opacity:0;pointer-events:none;transition:opacity .15s;
+}
+.marker:hover{z-index:8}
+.marker:hover .tag,.marker.dragging .tag{opacity:1}
+
+/* faces */
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1rem;justify-items:center;margin-top:.4rem}
+.face{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--text);transition:transform .25s}
+.face:hover{transform:translateY(-4px)}
+.face .ring{
+  width:112px;height:112px;border-radius:50%;padding:5px;
+  background:linear-gradient(145deg,#cfae83,#5e3d2e 45%,#2a1d17);
+  box-shadow:0 0 0 2px #000,0 6px 14px #000b;
+}
+.face img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #000;background:#130d0a;display:block}
+.face:hover .ring{box-shadow:0 0 0 2px #000,0 0 22px #a86a3e88}
+.face .pname{margin-top:.6rem;font-family:Impact,sans-serif;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:var(--copper-lt)}
+.face .pmeta{font-size:.72rem;color:var(--dim);letter-spacing:.06em}
+
+.intro{font-size:.95rem;line-height:1.7;color:var(--text);margin:0 0 1.2rem}
+.intro b{color:var(--copper-lt);font-family:Impact,sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.warn{margin-top:1rem;font-size:.8rem;color:#d0653a;font-style:italic;min-height:1em}
+.footer{text-align:center;margin-top:3rem;font-family:Impact,sans-serif;font-size:.7rem;letter-spacing:.3em;color:var(--bronze);text-transform:uppercase}
+.footer::before,.footer::after{content:'✦';margin:0 .8rem;color:var(--rust,#7a3a1a)}
+
+/* home button, same as the other book pages */
+.home-btn{position:fixed;bottom:1.2rem;left:1.2rem;z-index:20;background:#1f150f;color:#ebe0ba;border:1px solid #a86a3e;
+  padding:.5rem .9rem;text-decoration:none;font-family:Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;box-shadow:0 3px 8px #000a}
+.home-btn:hover{border-color:#cfae83;color:#cfae83}
+/* overrides: no boxes, copper titles, thick copper map frame */
+.plate{background:none;border:none;box-shadow:none;padding:0}
+.plate::before,.plate::after{display:none}
+.sec{color:#b87333}
+body{background:#2c1820}
+.map-wrap{border:12px solid #957458;box-shadow:inset 0 0 0 2px #000,0 0 0 2px #000,0 8px 22px #000b}
+.face .ring{padding:6px;background:#957458;box-shadow:0 0 0 2px #000,0 6px 14px #000b}
+.face:hover .ring{box-shadow:0 0 0 2px #000,0 0 22px #a86a3e88}
+/* square frames, badge colours */
+.map-wrap{border-radius:0;border:12px solid #957458;box-shadow:inset 0 0 0 2px #221713,0 0 0 2px #000,0 8px 22px #000b}
+/* frame: each side is the header bar — copper fading to steel in the middle, fine black edge */
+.map-wrap{
+  --b:10px;
+  --bar:#3a2216,#a86a3e 25%,#9aa0a6 50%,#a86a3e 75%,#3a2216;
+  border:var(--b) solid transparent;border-radius:3px;
+  background:
+    linear-gradient(#0d0805,#0d0805) padding-box,
+    linear-gradient(90deg,var(--bar)) top / 100% var(--b) no-repeat border-box,
+    linear-gradient(90deg,var(--bar)) bottom / 100% var(--b) no-repeat border-box,
+    linear-gradient(180deg,var(--bar)) left / var(--b) 100% no-repeat border-box,
+    linear-gradient(180deg,var(--bar)) right / var(--b) 100% no-repeat border-box;
+  box-shadow:0 0 0 1px #000,0 8px 22px #000b;
+}
+.map-wrap::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:4;
+  box-shadow:inset 0 0 0 1px #000,inset 0 1px 0 1px #ffffff14;
+}
+/* face rings: the same bar wrapped round — steel top and bottom, copper fading to dark copper at the sides */
+.face .ring{
+  padding:7px;border-radius:50%;
+  background:conic-gradient(#9aa0a6,#a86a3e 12.5%,#3a2216 25%,#a86a3e 37.5%,#9aa0a6 50%,#a86a3e 62.5%,#3a2216 75%,#a86a3e 87.5%,#9aa0a6);
+  box-shadow:0 0 0 1px #000,0 6px 14px #000b;
+}
+.face img{border-radius:50%;border:2px solid #000}
+.face:hover .ring{box-shadow:0 0 0 1px #000,0 0 22px #a86a3e88}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="club">The Bingo Book Club</div>
+  <h1>Defy the Dusk</h1>
+  <div class="sub">Danielle L. Jensen · Read along</div>
+</header>
+
+<div class="wrap">
+
+  <!-- MAP (always visible, emojis can be dragged by anyone) -->
+  <section class="plate">
+    <div class="sec">The Map</div>
+    <div class="map-wrap" id="map">
+      <img src="defydusk_map.png" alt="Map of Defy the Dusk" onerror="this.parentNode.style.minHeight='260px';this.remove()" />
+    </div>
+    <div class="map-hint">Drag your emoji to update your progress</div>
+  </section>
+
+  <!-- FACES → player page (password asked once per visit) -->
+  <section class="plate">
+    <div class="faces" id="faces"></div>
+    <div class="warn" id="warn"></div>
+  </section>
+
+</div>
+
+<div class="footer">The Bingo Book Club</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, onSnapshot }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAIQTe-QGQmwqTVmIyJZZ_qlDNsD6GUskY",
+  authDomain: "bingobookclub-2144e.firebaseapp.com",
+  projectId: "bingobookclub-2144e",
+  storageBucket: "bingobookclub-2144e.firebasestorage.app",
+  messagingSenderId: "294177836341",
+  appId: "1:294177836341:web:6d5f11e64737fbe3aad07c"
+};
+const db = getFirestore(initializeApp(firebaseConfig));
+
+const PROGRESS_COL = 'defydusk_bingo';   // same naming as Onyx Storm: one doc per reader: { mapPos, chapterProgress, mapX, mapY }
+
+// The four readers (pid matches ../pdp_<pid>.png and the accessCodes doc id)
+const READERS = [
+  { pid: "kathi",  name: "Kathi",  color: "#8a4ab0" },
+  { pid: "elana",  name: "Elana",  color: "#cfae83" },
+  { pid: "lena",   name: "Lena",   color: "#2d7a5a" },
+  { pid: "marine", name: "Marine", color: "#4a8ab0" },
+];
+
+// Chapter positions on the map, in % of the image: POS[chapterNumber] = { x, y }
+// Measured on defydusk_map.png (1024 x 1536 px). The chapters snake: 1→5, 6←10, 11→15, …, 71→74.
+// 0 = START circle, 74.5 = END circle (book finished, epilogue not yet), 75 = EPILOGUE circle.
+// END is 74.5 so the chat page's last room (which opens at 75, the epilogue) keeps working.
+const IMG_W = 1024, IMG_H = 1536;
+const COL_X = [333, 423, 512, 604, 695];
+const ROW_Y = [489, 547, 605, 663, 720, 776, 832, 888, 945, 1005, 1065, 1125, 1185, 1245, 1299];
+const POS = { 0: { x: 512 / IMG_W * 100, y: 430 / IMG_H * 100 } };
+for (let ch = 1; ch <= 74; ch++) {
+  const row = Math.floor((ch - 1) / 5), i = (ch - 1) % 5;
+  const col = row % 2 === 0 ? i : 4 - i;           // odd rows run right to left
+  POS[ch] = { x: COL_X[col] / IMG_W * 100, y: ROW_Y[row] / IMG_H * 100 };
+}
+const END = 74.5;
+POS[END] = { x: 512 / IMG_W * 100, y: 1405 / IMG_H * 100 };
+POS[75]  = { x: 791 / IMG_W * 100, y: 1401 / IMG_H * 100 };
+
+const SNAP = 5;                  // drop farther than this (in % of map width) from any circle → go back
+const label = ch => ch == null ? null : ch === 0 ? 'Start' : ch === END ? 'End' : ch >= 75 ? 'Epilogue' : `Ch ${ch}`;
+
+// Readers on the same circle fan out around it so the emojis don't hide each other
+const FAN = {
+  1: [{ x: 0, y: 0 }],
+  2: [{ x: -1.6, y: 0 }, { x: 1.6, y: 0 }],
+  3: [{ x: -1.8, y: 0.6 }, { x: 0, y: -1 }, { x: 1.8, y: 0.6 }],
+  4: [{ x: -1.6, y: -0.9 }, { x: 1.6, y: -0.9 }, { x: -1.6, y: 0.9 }, { x: 1.6, y: 0.9 }],
+};
+const chapterOf = {};            // pid → chapter the reader is on (0 = start)
+
+const mapEl = document.getElementById('map');
+const markers = {};
+let dragging = null;             // { pid }
+
+/* ── FACES ── */
+const facesEl = document.getElementById('faces');
+READERS.forEach(r => {
+  const a = document.createElement('a');
+  a.className = 'face';
+  a.href = `defydusk_player.html?p=${r.pid}`;
+  a.innerHTML = `<div class="ring"><img src="../pdp_${r.pid}.png" alt="${r.name}" /></div>
+                 <span class="pname">${r.name}</span>`;
+  facesEl.appendChild(a);
+});
+
+/* ── MARKERS ── */
+READERS.forEach((r, i) => {
+  const m = document.createElement('div');
+  m.className = 'marker';
+  m.title = r.name;
+  m.dataset.pid = r.pid;
+  chapterOf[r.pid] = 0;
+  const emojiEl = document.createElement('span');
+  emojiEl.textContent = { kathi: '🍄', elana: '🐉', lena: '🌙', marine: '🧜‍♀️' }[r.pid];
+  const tag = document.createElement('span');
+  tag.className = 'tag';
+  tag.textContent = r.name;
+  m.append(emojiEl, tag);
+  mapEl.appendChild(m);
+  markers[r.pid] = { el: m, tag, idx: i };
+  attachDrag(m, r.pid);
+});
+layout();
+
+function pointToPct(cx, cy) {
+  const r = mapEl.getBoundingClientRect();
+  return {
+    x: Math.min(Math.max((cx - r.left) / r.width * 100, 1), 99),
+    y: Math.min(Math.max((cy - r.top) / r.height * 100, 1), 99)
+  };
+}
+
+// Nearest circle within SNAP, or null. y is scaled by the image ratio so distances are in real map units.
+function nearestChapter(x, y) {
+  let best = null, bestD = Infinity;
+  for (const [ch, p] of Object.entries(POS)) {
+    const d = Math.hypot(x - p.x, (y - p.y) * IMG_H / IMG_W);
+    if (d < bestD) { bestD = d; best = Number(ch); }
+  }
+  return bestD <= SNAP ? best : null;
+}
+
+// Put every marker on its circle; readers sharing a circle fan out around it
+function layout() {
+  const groups = {};
+  READERS.forEach(r => (groups[chapterOf[r.pid]] ??= []).push(r.pid));
+  for (const [ch, pids] of Object.entries(groups)) {
+    const fan = FAN[pids.length];
+    pids.forEach((pid, k) => {
+      const m = markers[pid];
+      if (dragging && dragging.pid === pid) return;
+      m.el.style.left = (POS[ch].x + fan[k].x) + '%';
+      m.el.style.top  = (POS[ch].y + fan[k].y * IMG_W / IMG_H) + '%';
+      m.tag.textContent = Number(ch) === 0 ? READERS[m.idx].name : label(Number(ch));
+    });
+  }
+}
+
+function place(pid, data) {
+  if (!markers[pid]) return;
+  const ch = Number(data.mapPos ?? data.chapterProgress);
+  chapterOf[pid] = POS[ch] ? ch : 0;
+}
+
+function attachDrag(el, pid) {
+  el.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    el.setPointerCapture(e.pointerId);
+    dragging = { pid };
+    el.classList.add('dragging');
+  });
+  el.addEventListener('pointermove', e => {
+    if (!dragging || dragging.pid !== pid) return;
+    const p = pointToPct(e.clientX, e.clientY);
+    el.style.left = p.x + '%';
+    el.style.top  = p.y + '%';
+    const ch = nearestChapter(p.x, p.y);
+    markers[pid].tag.textContent = ch == null ? READERS[markers[pid].idx].name : label(ch);
+  });
+  const finish = async e => {
+    if (!dragging || dragging.pid !== pid) return;
+    dragging = null;
+    el.classList.remove('dragging');
+    const p = pointToPct(e.clientX, e.clientY);
+    const ch = nearestChapter(p.x, p.y);
+    const before = chapterOf[pid];
+    if (ch == null) { layout(); return; }            // dropped off the path: snap back
+    chapterOf[pid] = ch;
+    layout();                                        // snap onto the circle right away
+    document.getElementById('warn').textContent = '';
+    const data = { mapPos: ch, chapterProgress: ch,  // same fields as Onyx Storm
+                   mapX: +POS[ch].x.toFixed(2), mapY: +POS[ch].y.toFixed(2) };
+    try {
+      await setDoc(doc(db, PROGRESS_COL, pid), data, { merge: true });
+    } catch (err) {
+      console.error(err);
+      chapterOf[pid] = before;
+      layout();
+      document.getElementById('warn').textContent = 'Could not save your position. Check your connection.';
+    }
+  };
+  el.addEventListener('pointerup', finish);
+  el.addEventListener('pointercancel', () => { dragging = null; el.classList.remove('dragging'); layout(); });
+}
+
+/* ── LIVE POSITIONS ── */
+onSnapshot(collection(db, PROGRESS_COL), snap => {
+  snap.forEach(d => {
+    if (dragging && dragging.pid === d.id) return;
+    place(d.id, d.data());
+  });
+  layout();
+}, err => console.error(err));
+
+// Position finder helper — call findMapPosition() in the console
+window.findMapPosition = function() {
+  mapEl.style.cursor = "crosshair";
+  console.clear();
+  console.log("Position finder ON. Click the map to print x/y percentages.");
+  mapEl.addEventListener("click", function finderClick(e) {
+    const rect = mapEl.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width  * 100).toFixed(2);
+    const y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(2);
+    console.log(`{ x:${x}, y:${y} }`);
+    const dot = document.createElement("div");
+    dot.style.cssText = `position:absolute;left:${x}%;top:${y}%;width:12px;height:12px;background:red;
+      border:2px solid white;border-radius:50%;transform:translate(-50%,-50%);z-index:99999;pointer-events:none;`;
+    mapEl.appendChild(dot);
+  });
+};
+</script>
+<a href="../index.html" class="home-btn">🏠 Home</a>
+</body>
+</html>
