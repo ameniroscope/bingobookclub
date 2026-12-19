@@ -81,6 +81,11 @@ h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spa
 .warn{margin-top:1rem;font-size:.8rem;color:#d0653a;font-style:italic;min-height:1em}
 .footer{text-align:center;margin-top:3rem;font-family:Impact,sans-serif;font-size:.7rem;letter-spacing:.3em;color:var(--bronze);text-transform:uppercase}
 .footer::before,.footer::after{content:'✦';margin:0 .8rem;color:var(--rust,#7a3a1a)}
+
+/* home button, same as the other book pages */
+.home-btn{position:fixed;bottom:1.2rem;left:1.2rem;z-index:20;background:#220c13;color:#ebe0ba;border:1px solid #996451;
+  padding:.5rem .9rem;text-decoration:none;font-family:Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;box-shadow:0 3px 8px #000a}
+.home-btn:hover{border-color:#cfae83;color:#cfae83}
 </style>
 </head>
 <body>
@@ -97,7 +102,7 @@ h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spa
   <section class="plate">
     <div class="sec">The Map</div>
     <div class="map-wrap" id="map">
-      <img src="defydusk_map.png" alt="Map of Defy the Dusk" onerror="this.parentNode.style.minHeight='260px';this.remove()" />
+      <img src="map.png" alt="Map of Defy the Dusk" onerror="this.parentNode.style.minHeight='260px';this.remove()" />
     </div>
     <div class="map-hint">Drag your face along the map to update your progress</div>
   </section>
@@ -278,5 +283,6 @@ mapEl.addEventListener('click', e => {
   mapEl.style.cursor = '';
 });
 </script>
+<a href="../index.html" class="home-btn">🏠 Home</a>
 </body>
 </html>
