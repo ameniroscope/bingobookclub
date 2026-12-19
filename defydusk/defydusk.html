@@ -86,6 +86,14 @@ h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spa
 .home-btn{position:fixed;bottom:1.2rem;left:1.2rem;z-index:20;background:#1f150f;color:#ebe0ba;border:1px solid #a86a3e;
   padding:.5rem .9rem;text-decoration:none;font-family:Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;box-shadow:0 3px 8px #000a}
 .home-btn:hover{border-color:#cfae83;color:#cfae83}
+/* overrides: no boxes, copper titles, thick copper map frame */
+.plate{background:none;border:none;box-shadow:none;padding:0}
+.plate::before,.plate::after{display:none}
+.sec{color:#b87333}
+body{background:radial-gradient(ellipse at 20% 0%,#402c34 0%,transparent 55%),radial-gradient(ellipse at 90% 100%,#2c1820 0%,transparent 60%),repeating-linear-gradient(90deg,#00000022 0 1px,transparent 1px 7px),#2c1820}
+.map-wrap{border:12px solid #957458;box-shadow:inset 0 0 0 2px #000,0 0 0 2px #000,0 8px 22px #000b}
+.face .ring{padding:6px;background:#957458;box-shadow:0 0 0 2px #000,0 6px 14px #000b}
+.face:hover .ring{box-shadow:0 0 0 2px #000,0 0 22px #a86a3e88}
 </style>
 </head>
 <body>
@@ -104,16 +112,11 @@ h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spa
     <div class="map-wrap" id="map">
       <img src="defydusk_map.png" alt="Map of Defy the Dusk" onerror="this.parentNode.style.minHeight='260px';this.remove()" />
     </div>
-    <div class="map-hint">Drag your face along the map to update your progress</div>
+    <div class="map-hint">Drag your emoji to update your progress</div>
   </section>
 
   <!-- FACES → player page (password asked once per visit) -->
   <section class="plate">
-    <div class="sec">Choose your reader</div>
-    <p class="intro">
-      Your <b>chat rooms</b> are behind your face. Click it, enter your code once, and the
-      <b>74 chapters + epilogue</b> board opens, split into 10 rooms.
-    </p>
     <div class="faces" id="faces"></div>
     <div class="warn" id="warn"></div>
   </section>
@@ -166,8 +169,7 @@ READERS.forEach(r => {
   a.className = 'face';
   a.href = `defydusk_player.html?p=${r.pid}`;
   a.innerHTML = `<div class="ring"><img src="../pdp_${r.pid}.png" alt="${r.name}" /></div>
-                 <span class="pname">${r.name}</span>
-                 <span class="pmeta">enter your code</span>`;
+                 <span class="pname">${r.name}</span>`;
   facesEl.appendChild(a);
 });
 
@@ -267,20 +269,33 @@ onSnapshot(collection(db, PROGRESS_COL), snap => {
   });
 }, err => console.error(err));
 
-/* ── CALIBRATION (run once, in the browser console) ──
-   calibrate(12)   then click the map exactly on chapter 12
-   Repeat for every chapter, then run printPos() and paste the output into POS above.
-   Without POS filled, dragging still works, but chapters are not read from the position. */
-let calibrating = null;
-window.calibrate = n => { calibrating = n; mapEl.style.cursor = 'crosshair'; console.log(`Click the map on chapter ${n}`); };
+/* ── findMapPosition() ──
+   Run findMapPosition() in the browser console, then click the map:
+   each click saves the next chapter (1, 2, 3 … 75 = epilogue).
+   Run findMapPosition(20) to start at chapter 20 instead.
+   When it finishes, run printPos() and paste the output into POS above. */
+let findN = 1, findOn = false;
+window.findMapPosition = (start = 1) => {
+  findN = start; findOn = true;
+  mapEl.style.cursor = 'crosshair';
+  console.log(`Click the map for chapter ${findN} (75 = epilogue)`);
+};
 window.printPos = () => console.log(JSON.stringify(POS));
 mapEl.addEventListener('click', e => {
-  if (calibrating === null) return;
+  if (!findOn) return;
   const p = pointToPct(e.clientX, e.clientY);
-  POS[calibrating] = { x: +p.x.toFixed(2), y: +p.y.toFixed(2) };
-  console.log(`POS[${calibrating}] =`, POS[calibrating]);
-  calibrating = null;
-  mapEl.style.cursor = '';
+  POS[findN] = { x: +p.x.toFixed(2), y: +p.y.toFixed(2) };
+  console.log(`POS[${findN}] = { x: ${POS[findN].x}, y: ${POS[findN].y} }`);
+  const dot = document.createElement('div');
+  dot.style.cssText = `position:absolute;left:${p.x}%;top:${p.y}%;width:8px;height:8px;border-radius:50%;background:#ff3b3b;border:1px solid #fff;transform:translate(-50%,-50%);pointer-events:none;z-index:9`;
+  mapEl.appendChild(dot);
+  findN++;
+  if (findN > 75) {
+    findOn = false; mapEl.style.cursor = '';
+    console.log('Done. Run printPos() and paste the output into POS.');
+  } else {
+    console.log(`Next: chapter ${findN}`);
+  }
 });
 </script>
 <a href="../index.html" class="home-btn">🏠 Home</a>
