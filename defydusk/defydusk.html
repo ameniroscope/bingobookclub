@@ -96,9 +96,9 @@ body{background:radial-gradient(ellipse at 20% 0%,#402c34 0%,transparent 55%),ra
 .face:hover .ring{box-shadow:0 0 0 2px #000,0 0 22px #a86a3e88}
 /* square frames, badge colours */
 .map-wrap{border-radius:0;border:12px solid #957458;box-shadow:inset 0 0 0 2px #221713,0 0 0 2px #000,0 8px 22px #000b}
-.face .ring{border-radius:0;padding:6px;background:#957458;box-shadow:inset 0 0 0 1px #a36f41,0 0 0 2px #000,0 6px 14px #000b}
-.face img{border-radius:0;border:2px solid #221713}
-.face:hover .ring{box-shadow:inset 0 0 0 1px #a36f41,0 0 0 2px #000,0 0 22px #a86a3e88}
+.face .ring{border-radius:50%;padding:6px;background:#36241e;box-shadow:0 0 0 3px #a28460,0 0 0 4px #000,0 6px 14px #000b}
+.face img{border-radius:50%;border:2px solid #221713}
+.face:hover .ring{box-shadow:0 0 0 3px #a28460,0 0 0 4px #000,0 0 22px #a86a3e88}
 </style>
 </head>
 <body>
@@ -274,34 +274,22 @@ onSnapshot(collection(db, PROGRESS_COL), snap => {
   });
 }, err => console.error(err));
 
-/* ── findMapPosition() ──
-   Run findMapPosition() in the browser console, then click the map:
-   each click saves the next chapter (1, 2, 3 … 75 = epilogue).
-   Run findMapPosition(20) to start at chapter 20 instead.
-   When it finishes, run printPos() and paste the output into POS above. */
-let findN = 1, findOn = false;
-window.findMapPosition = (start = 1) => {
-  findN = start; findOn = true;
-  mapEl.style.cursor = 'crosshair';
-  console.log(`Click the map for chapter ${findN} (75 = epilogue)`);
+// Position finder helper — call findMapPosition() in the console
+window.findMapPosition = function() {
+  mapEl.style.cursor = "crosshair";
+  console.clear();
+  console.log("Position finder ON. Click the map to print x/y percentages.");
+  mapEl.addEventListener("click", function finderClick(e) {
+    const rect = mapEl.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width  * 100).toFixed(2);
+    const y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(2);
+    console.log(`{ x:${x}, y:${y} }`);
+    const dot = document.createElement("div");
+    dot.style.cssText = `position:absolute;left:${x}%;top:${y}%;width:12px;height:12px;background:red;
+      border:2px solid white;border-radius:50%;transform:translate(-50%,-50%);z-index:99999;pointer-events:none;`;
+    mapEl.appendChild(dot);
+  });
 };
-window.printPos = () => console.log(JSON.stringify(POS));
-mapEl.addEventListener('click', e => {
-  if (!findOn) return;
-  const p = pointToPct(e.clientX, e.clientY);
-  POS[findN] = { x: +p.x.toFixed(2), y: +p.y.toFixed(2) };
-  console.log(`POS[${findN}] = { x: ${POS[findN].x}, y: ${POS[findN].y} }`);
-  const dot = document.createElement('div');
-  dot.style.cssText = `position:absolute;left:${p.x}%;top:${p.y}%;width:8px;height:8px;border-radius:50%;background:#ff3b3b;border:1px solid #fff;transform:translate(-50%,-50%);pointer-events:none;z-index:9`;
-  mapEl.appendChild(dot);
-  findN++;
-  if (findN > 75) {
-    findOn = false; mapEl.style.cursor = '';
-    console.log('Done. Run printPos() and paste the output into POS.');
-  } else {
-    console.log(`Next: chapter ${findN}`);
-  }
-});
 </script>
 <a href="../index.html" class="home-btn">🏠 Home</a>
 </body>
