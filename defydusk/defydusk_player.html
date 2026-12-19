@@ -7,12 +7,12 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
 <style>
 :root{
-  --bg:#160a10;--panel:#2c1820;--copper:#996451;--copper-lt:#cfae83;--bronze:#7a5560;
-  --steel:#9aa0a6;--text:#ebe0ba;--dim:#a08a7a;--me:#cfae83;
+  --bg:#160a10;--panel:#2c1820;--plum:#402c34;--rose:#613b3c;--rose-lt:#996451;
+  --gold:#cfae83;--cream:#ebe0ba;--dim:#a08a7a;--bronze:#7a5560;--steel:#9aa0a6;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;min-height:100vh;color:var(--text);font-family:'Courier New',Courier,monospace;font-size:16px;
+  margin:0;min-height:100vh;color:var(--cream);font-family:'Courier New',Courier,monospace;font-size:16px;
   background:
     radial-gradient(ellipse at 20% 0%,#402c34 0%,transparent 55%),
     radial-gradient(ellipse at 90% 100%,#2c1820 0%,transparent 60%),
@@ -21,18 +21,19 @@ body{
 }
 button{
   font-family:Impact,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;
-  color:var(--copper-lt);cursor:pointer;padding:.55rem 1rem;border-radius:3px;
+  color:var(--gold);cursor:pointer;padding:.55rem 1rem;border-radius:3px;
   background:linear-gradient(180deg,#7a4a52 0%,#4a2a32 50%,#2c1820 100%);
   border:1px solid #000;box-shadow:inset 0 1px 0 #cfae8355,0 2px 0 #000,0 3px 6px #0008;text-shadow:0 1px 0 #000;
 }
 button:hover{background:linear-gradient(180deg,#8f5a62 0%,#5a3440 50%,#3a2030 100%)}
 button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #000}
 button:disabled{opacity:.45;cursor:default}
-button.ghost{background:none;border:1px solid transparent;box-shadow:none;color:var(--bronze);text-shadow:none}
-button.ghost:hover{color:var(--copper-lt);background:none}
+button.ghost{background:none;border:1px solid transparent;box-shadow:none;color:var(--dim);text-shadow:none}
+button.ghost:hover{color:var(--gold);background:none}
+a.navbtn{text-decoration:none;display:inline-block}
 
 .plate{
-  position:relative;background:linear-gradient(160deg,#402c34 0%,#341e24 45%,#220c13 100%);
+  position:relative;background:linear-gradient(160deg,#402c34 0%,#2c1820 45%,#220c13 100%);
   border:1px solid #000;box-shadow:inset 0 1px 0 #ffffff14,inset 0 -2px 0 #00000080,0 6px 18px #000a;border-radius:4px;padding:1.2rem;
 }
 .plate::before,.plate::after{
@@ -44,121 +45,125 @@ button.ghost:hover{color:var(--copper-lt);background:none}
 .top{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;gap:1rem;flex-wrap:wrap}
 .badge{
   display:inline-flex;align-items:center;gap:.6rem;padding:.25rem 1rem .25rem .25rem;border-radius:40px;
-  font-family:Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.9rem;color:var(--copper-lt);
-  background:linear-gradient(180deg,#402c34,#220c13);border:2px solid var(--c,var(--copper));
+  font-family:Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.9rem;color:var(--gold);
+  background:linear-gradient(180deg,#402c34,#220c13);border:2px solid var(--c,var(--rose-lt));
   box-shadow:inset 0 1px 0 #ffffff18,0 0 0 1px #000,0 4px 10px #000a;
 }
-.badge img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #000;box-shadow:0 0 0 2px var(--c,var(--copper));background:#120609}
+.badge img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #000;box-shadow:0 0 0 2px var(--c,var(--rose-lt));background:#120609}
 .club{font-family:Impact,sans-serif;font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--bronze);text-align:center;margin-top:1.2rem}
-h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spacing:.06em;margin:.2rem 0 0;font-size:1.8rem;text-transform:uppercase;text-align:center;text-shadow:0 2px 0 #000}
+h1{font-family:Impact,'Arial Black',sans-serif;color:var(--gold);letter-spacing:.06em;margin:.2rem 0 0;font-size:1.8rem;text-transform:uppercase;text-align:center;text-shadow:0 2px 0 #000}
 
 /* password gate */
 #gate{max-width:440px;margin:3rem auto;text-align:center;padding:2.4rem 1.4rem}
 #gate p{color:var(--dim);font-size:.9rem;letter-spacing:.04em}
 .gold-input{
   width:100%;padding:.65rem .9rem;margin:.9rem 0 .4rem;
-  background:#120609;border:1px solid #000;border-radius:2px;color:var(--copper-lt);
+  background:#120609;border:1px solid #000;border-radius:2px;color:var(--gold);
   font-family:'Courier New',monospace;font-size:.95rem;letter-spacing:.15em;text-align:center;outline:none;
   box-shadow:inset 0 2px 6px #000,0 1px 0 #ffffff14;
 }
-.gold-input:focus{border-color:var(--copper);box-shadow:inset 0 2px 6px #000,0 0 0 1px var(--copper)}
+.gold-input:focus{border-color:var(--rose-lt);box-shadow:inset 0 2px 6px #000,0 0 0 1px var(--rose-lt)}
 .err{min-height:1.1rem;color:#d0653a;font-size:.85rem}
 
 /* sections */
-.sec{font-family:Impact,sans-serif;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);text-align:center;margin:0 0 1rem;text-shadow:0 1px 0 #000}
+.sec{font-family:Impact,sans-serif;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:center;margin:0 0 1rem;text-shadow:0 1px 0 #000}
 .sec::before,.sec::after{content:'⚙';color:var(--bronze);margin:0 .6rem;font-size:.8rem}
 .wrap{max-width:1000px;margin:0 auto;padding:0 1rem 4rem}
 .legend{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;color:var(--dim);font-size:.78rem;margin-bottom:1.1rem}
 .legend span{display:flex;align-items:center;gap:.4rem}
 .legend .dot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid #000}
-.legend .dot.open{background:var(--copper)}
-.legend .dot.shut{background:#3a2a1a}
-.crumb{display:flex;align-items:center;justify-content:center;gap:.7rem;margin-bottom:1rem;flex-wrap:wrap}
-.crumb b{font-family:Impact,sans-serif;color:var(--copper-lt);font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.legend .dot.open{background:var(--gold)}
+.legend .dot.shut{background:var(--rose)}
 
-/* rooms */
+/* room list */
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.9rem}
 .room{
-  display:block;width:100%;text-align:left;padding:.95rem 1rem;color:var(--text);position:relative;
+  display:block;width:100%;text-align:left;padding:.95rem 1rem;color:var(--cream);position:relative;
   background:linear-gradient(160deg,#402c34 0%,#2c1820 60%,#220c13 100%);
-  border:1px solid #000;border-left:4px solid var(--copper);border-radius:3px;
+  border:1px solid #000;border-left:4px solid var(--rose-lt);border-radius:3px;
   box-shadow:inset 0 1px 0 #ffffff14,0 4px 10px #000a;
   font-family:'Courier New',monospace;text-transform:none;letter-spacing:0;font-size:.85rem;
 }
-.room:hover{border-left-color:var(--copper-lt)}
-.room.locked{border-left-color:#3a2a1a;opacity:.7}
-.room b{font-family:Impact,sans-serif;color:var(--copper-lt);display:block;margin-bottom:.3rem;font-size:1rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.room:hover{border-left-color:var(--gold)}
+.room.locked{border-left-color:var(--rose);opacity:.75}
+.room b{font-family:Impact,sans-serif;color:var(--gold);display:block;margin-bottom:.3rem;font-size:1rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
 .room span{color:var(--dim);font-size:.8rem}
 .room .lk{position:absolute;top:8px;right:10px;font-size:.9rem;opacity:.6}
 
-.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.55rem;margin-top:.8rem}
-.chap{
-  padding:.6rem .6rem;font-size:.72rem;letter-spacing:.06em;text-align:left;color:var(--text);
-  background:linear-gradient(180deg,#341e24,#1f0d14);border:1px solid #000;border-radius:2px;
-  box-shadow:inset 0 1px 0 #ffffff10,0 2px 4px #0008;text-shadow:none;
-}
-.chap:hover,.chap.on{color:var(--copper-lt);border-color:var(--copper)}
-
-/* thread */
-#thread{margin-top:1.6rem}
-#thread[hidden],#chapters[hidden],#crumb[hidden],#rooms[hidden]{display:none}
-.msgs{height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:.7rem;padding:.5rem .4rem;margin-bottom:.9rem;background:#120609;border:1px solid #000;box-shadow:inset 0 3px 10px #000;border-radius:2px}
+/* chat room */
+#chat{margin-top:.6rem}
+#chat[hidden],#rooms[hidden]{display:none}
+.crumb{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-bottom:.8rem;flex-wrap:wrap}
+.crumb b{font-family:Impact,sans-serif;color:var(--gold);font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.status{font-size:.75rem;color:var(--dim);font-style:italic}
+.msgs{height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:.7rem;padding:.5rem .4rem;margin-bottom:.9rem;background:#120609;border:1px solid #000;box-shadow:inset 0 3px 10px #000;border-radius:2px}
 .msg{display:flex;gap:.65rem;align-items:flex-start}
-.msg img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #000;box-shadow:0 0 0 1px var(--bronze);flex-shrink:0;background:#120609}
-.msg.me img{box-shadow:0 0 0 1px var(--copper-lt),0 0 6px #99645155}
+.msg img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #000;box-shadow:0 0 0 1px var(--rose-lt);flex-shrink:0;background:#120609}
+.msg.me img{box-shadow:0 0 0 1px var(--gold),0 0 6px #cfae8355}
 .mbody{min-width:0}
-.mname{font-family:Impact,sans-serif;font-size:.78rem;color:var(--copper);letter-spacing:.06em;text-transform:uppercase}
-.mtext{white-space:pre-wrap;word-break:break-word;color:var(--text);line-height:1.45}
-.mtime{font-size:.68rem;color:#6a5440;margin-left:.5rem}
-.empty{color:#6a5440;text-align:center;margin:auto;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;padding:1rem}
+.mhead{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.mname{font-family:Impact,sans-serif;font-size:.78rem;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.mch{font-family:Impact,sans-serif;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cream);background:var(--rose);border:1px solid #000;padding:1px 6px;border-radius:2px}
+.mtext{white-space:pre-wrap;word-break:break-word;color:var(--cream);line-height:1.45}
+.mtime{font-size:.68rem;color:#7a6a60}
+.empty{color:var(--dim);text-align:center;margin:auto;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;padding:1rem}
 .note{color:var(--dim);font-size:.85rem;font-style:italic;text-align:center;margin:auto;line-height:1.6;padding:.6rem}
-.compose{display:flex;gap:.6rem}
-.compose textarea{
-  flex:1;resize:vertical;min-height:2.7rem;background:#120609;border:1px solid #000;border-radius:2px;
-  color:var(--text);font-family:'Courier New',monospace;font-size:.95rem;padding:.55rem .75rem;outline:none;box-shadow:inset 0 2px 6px #000;
+.compose{display:flex;gap:.6rem;align-items:flex-end;flex-wrap:wrap}
+.compose select{
+  background:#120609;border:1px solid #000;color:var(--gold);font-family:Impact,sans-serif;text-transform:uppercase;
+  letter-spacing:.05em;font-size:.75rem;padding:.55rem .5rem;border-radius:2px;box-shadow:inset 0 2px 6px #000;
 }
-.compose textarea:focus{border-color:var(--copper);box-shadow:inset 0 2px 6px #000,0 0 0 1px var(--copper)}
+.compose textarea{
+  flex:1;min-width:200px;resize:vertical;min-height:2.7rem;background:#120609;border:1px solid #000;border-radius:2px;
+  color:var(--cream);font-family:'Courier New',monospace;font-size:.95rem;padding:.55rem .75rem;outline:none;box-shadow:inset 0 2px 6px #000;
+}
+.compose textarea:focus{border-color:var(--rose-lt);box-shadow:inset 0 2px 6px #000,0 0 0 1px var(--rose-lt)}
 .footer{text-align:center;margin-top:2rem;font-family:Impact,sans-serif;font-size:.7rem;letter-spacing:.3em;color:var(--bronze);text-transform:uppercase}
+
+/* home button, same as the other book pages */
+.home-btn{position:fixed;bottom:1.2rem;left:1.2rem;z-index:20;background:#220c13;color:var(--cream);border:1px solid var(--rose-lt);
+  padding:.5rem .9rem;text-decoration:none;font-family:Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;box-shadow:0 3px 8px #000a}
+.home-btn:hover{border-color:var(--gold);color:var(--gold)}
 </style>
 </head>
 <body>
 
 <div id="gate" class="plate" hidden>
   <div class="sec" id="gate-title">Enter your code</div>
-  <p>Enter your code once to open the chapter boards.</p>
+  <p>Enter your code once to open the chat rooms.</p>
   <input class="gold-input" id="pw" type="password" placeholder="code" autocomplete="off" />
   <div class="err" id="gate-err"></div>
   <button id="pw-go">✦ Enter ✦</button>
-  <div style="margin-top:1.2rem"><button class="ghost" onclick="location.href='defydusk.html'">← back</button></div>
+  <div style="margin-top:1.2rem"><a class="navbtn" href="defydusk.html"><button class="ghost" type="button">← Back to the map</button></a></div>
 </div>
 
 <div id="app" hidden>
   <div class="top">
-    <a href="defydusk.html"><button class="ghost" type="button">← Map</button></a>
     <span class="badge" id="badge"></span>
-    <span></span>
+    <a class="navbtn" href="defydusk.html"><button type="button">📖 Defy the Dusk</button></a>
   </div>
   <div class="club">The Bingo Book Club</div>
   <h1>Defy the Dusk</h1>
 
   <div class="wrap" style="margin-top:1.6rem">
     <section class="plate">
-      <div class="sec">Chapter Rooms</div>
+      <div class="sec">Chat Rooms</div>
       <div class="legend">
         <span><i class="dot open"></i> Open: read &amp; post</span>
         <span><i class="dot shut"></i> Locked: post only, no spoilers</span>
       </div>
-      <div class="crumb" id="crumb" hidden>
-        <button class="ghost" id="back" type="button">← all rooms</button>
-        <b id="room-title"></b>
-      </div>
-      <div class="rooms" id="rooms"></div>
-      <div class="chapters" id="chapters" hidden></div>
 
-      <div id="thread" hidden>
-        <div class="sec" id="thread-title" style="margin-top:1.2rem"></div>
+      <div class="rooms" id="rooms"></div>
+
+      <div id="chat" hidden>
+        <div class="crumb">
+          <button class="ghost" id="back" type="button">← all rooms</button>
+          <b id="room-title"></b>
+          <span class="status" id="room-status"></span>
+        </div>
         <div class="msgs" id="msgs"></div>
         <div class="compose">
+          <select id="chap-select" aria-label="Chapter for this post"></select>
           <textarea id="text" rows="2" placeholder="Leave a thought…"></textarea>
           <button id="send" type="button">Post</button>
         </div>
@@ -168,6 +173,8 @@ h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spa
 
   <div class="footer">The Bingo Book Club</div>
 </div>
+
+<a href="../index.html" class="home-btn">🏠 Home</a>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -185,13 +192,13 @@ const firebaseConfig = {
 const db = getFirestore(initializeApp(firebaseConfig));
 
 const PROGRESS_COL = 'defydusk_progress';   // { chapter } per reader, set by dragging on the map
-const MSG_COL      = 'defydusk_messages';   // defydusk_messages/{chapterId}/msgs/{id}
+const MSG_COL      = 'defydusk_messages';   // one doc per post: { pid, name, text, chapter, ts }
 const $ = id => document.getElementById(id);
 
 /* ── 74 chapters + epilogue (75), 10 rooms: 8,8,8,8,8,7,7,7,7,7 ── */
 const CHAPTERS = [];
-for (let i = 1; i <= 74; i++) CHAPTERS.push({ id: `c${String(i).padStart(2, '0')}`, num: i, label: `Chapter ${i}` });
-CHAPTERS.push({ id: 'epilogue', num: 75, label: 'Epilogue' });
+for (let i = 1; i <= 74; i++) CHAPTERS.push({ num: i, label: `Chapter ${i}` });
+CHAPTERS.push({ num: 75, label: 'Epilogue' });
 
 const ROOM_SIZES = [8, 8, 8, 8, 8, 7, 7, 7, 7, 7];
 const ROOMS = [];
@@ -199,17 +206,23 @@ const ROOMS = [];
   let start = 0;
   ROOM_SIZES.forEach((n, r) => {
     const chapters = CHAPTERS.slice(start, start + n);
-    ROOMS.push({ name: `Room ${r + 1}`, chapters, unlock: chapters[chapters.length - 1].num });
+    ROOMS.push({
+      name: `Room ${r + 1}`,
+      chapters,
+      first: chapters[0].num,
+      last: chapters[chapters.length - 1].num,
+      unlock: chapters[chapters.length - 1].num   // open once the reader reaches the room's last chapter
+    });
     start += n;
   });
 }
 
 /* ── RESOLVE PLAYER ── */
 const pid = new URLSearchParams(location.search).get('p') || '';
-let PLAYER = null;          // from accessCodes, doc id = pid
-let progress = 0;           // chapter number, from defydusk_progress/{pid}
-let activeRoom = null, activeChapter = null, activeUnsub = null;
-
+let PLAYER = null;
+let progress = 0;
+let allMsgs = [];
+let activeRoom = null;
 const AUTH_KEY = `dd_auth_${pid}`;
 
 async function loadPlayer() {
@@ -226,7 +239,13 @@ function unlockGate() {
   onSnapshot(doc(db, PROGRESS_COL, pid), d => {
     progress = Number(d.data()?.chapter || 0);
     renderRooms();
-    if (activeRoom) renderChapters(activeRoom);
+    if (activeRoom) showRoom(activeRoom);
+  }, err => console.error(err));
+  // one listener for every post; each room filters it
+  onSnapshot(collection(db, MSG_COL), snap => {
+    allMsgs = [];
+    snap.forEach(d => allMsgs.push({ ...d.data(), _id: d.id }));
+    if (activeRoom) renderMessages(activeRoom);
   }, err => console.error(err));
   renderRooms();
 }
@@ -282,16 +301,15 @@ function checkPassword() {
 $('pw-go').addEventListener('click', checkPassword);
 $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
 
-/* ── ROOMS ── */
+/* ── ROOM LIST ── */
 function roomRange(room) {
   const a = room.chapters[0].label, b = room.chapters[room.chapters.length - 1].label;
   return a === b ? a : `${a} – ${b}`;
 }
 
 function renderRooms() {
-  const wrap = $('rooms');
-  wrap.hidden = false;
-  wrap.replaceChildren(...ROOMS.map(room => {
+  $('rooms').hidden = false;
+  $('rooms').replaceChildren(...ROOMS.map(room => {
     const open = progress >= room.unlock;
     const btn = document.createElement('button');
     btn.className = 'room' + (open ? '' : ' locked');
@@ -302,66 +320,51 @@ function renderRooms() {
     btn.addEventListener('click', () => openRoom(room));
     return btn;
   }));
-  $('crumb').hidden = true;
-  $('chapters').hidden = true;
-  $('thread').hidden = true;
+  $('chat').hidden = true;
   activeRoom = null;
 }
 
+/* ── CHAT ROOM: every chapter of the room in one thread ── */
 function openRoom(room) {
   activeRoom = room;
   $('rooms').hidden = true;
-  $('crumb').hidden = false;
+  $('chat').hidden = false;
   $('room-title').textContent = `${room.name} · ${roomRange(room)}`;
-  $('thread').hidden = true;
-  renderChapters(room);
-}
-
-function renderChapters(room) {
-  $('chapters').hidden = false;
-  $('chapters').replaceChildren(...room.chapters.map(ch => {
-    const btn = document.createElement('button');
-    btn.className = 'chap' + (activeChapter && activeChapter.id === ch.id ? ' on' : '');
-    btn.dataset.id = ch.id;
-    btn.textContent = ch.label;
-    btn.addEventListener('click', () => openChapter(ch, room));
-    return btn;
+  // post-to-chapter picker, limited to this room
+  $('chap-select').replaceChildren(...room.chapters.map(ch => {
+    const o = document.createElement('option');
+    o.value = ch.num; o.textContent = ch.label;
+    return o;
   }));
+  showRoom(room);
 }
 
-$('back').addEventListener('click', () => { activeChapter = null; renderRooms(); });
+function showRoom(room) {
+  const open = progress >= room.unlock;
+  $('room-status').textContent = open ? 'Open: read & post' : 'Post only until you reach ' + room.chapters[room.chapters.length - 1].label;
+  renderMessages(room);
+}
 
-/* ── CHAPTER THREAD ── */
-function openChapter(ch, room) {
-  activeChapter = ch;
-  $('thread').hidden = false;
-  $('thread-title').textContent = `${ch.label}, ${progress >= room.unlock ? 'open' : 'post only'}`;
-  renderChapters(room);
+function renderMessages(room) {
+  const open = progress >= room.unlock;
   const msgs = $('msgs');
-  msgs.replaceChildren(emptyEl('Loading…'));
-
-  if (activeUnsub) activeUnsub();
-  const readable = progress >= room.unlock;
-  activeUnsub = onSnapshot(collection(db, MSG_COL, ch.id, 'msgs'), snap => {
-    if (activeChapter !== ch) return;
-    let list = [];
-    snap.forEach(d => list.push(d.data()));
-    list.sort((a, b) => ms(a) - ms(b));
-    // locked rooms: each reader only sees their own posts
-    if (!readable) list = list.filter(m => m.pid === pid);
-    msgs.replaceChildren();
-    if (list.length === 0) {
-      msgs.append(readable
-        ? emptyEl('No thoughts yet. Be the first ✦')
-        : noteEl(`Post only until you reach chapter ${room.unlock}. You will see everyone's thoughts then.`));
-      return;
-    }
-    list.forEach(m => msgs.append(renderMsg(m)));
-    msgs.scrollTop = msgs.scrollHeight;
-  }, err => {
-    msgs.replaceChildren(emptyEl(`Could not load: ${err.message}`));
-  });
+  let list = allMsgs
+    .filter(m => m.chapter >= room.first && m.chapter <= room.last)
+    .sort((a, b) => ms(a) - ms(b));
+  // locked rooms: each reader only sees their own posts
+  if (!open) list = list.filter(m => m.pid === pid);
+  msgs.replaceChildren();
+  if (list.length === 0) {
+    msgs.append(open
+      ? emptyEl('No thoughts yet. Be the first ✦')
+      : noteEl(`Post only until you reach chapter ${room.last}. You will see everyone's thoughts then.`));
+    return;
+  }
+  list.forEach(m => msgs.append(renderMsg(m)));
+  msgs.scrollTop = msgs.scrollHeight;
 }
+
+$('back').addEventListener('click', () => renderRooms());
 
 function ms(m) { return m.ts?.toMillis ? m.ts.toMillis() : Date.now(); }
 
@@ -374,16 +377,22 @@ function renderMsg(m) {
   img.onerror = () => img.remove();
   const body = document.createElement('div');
   body.className = 'mbody';
+  const head = document.createElement('div');
+  head.className = 'mhead';
   const name = document.createElement('span');
   name.className = 'mname';
   name.textContent = m.name || '?';
+  const tag = document.createElement('span');
+  tag.className = 'mch';
+  tag.textContent = m.chapter === 75 ? 'Epilogue' : `Ch ${m.chapter}`;
   const when = document.createElement('span');
   when.className = 'mtime';
   when.textContent = new Date(ms(m)).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  head.append(name, tag, when);
   const text = document.createElement('div');
   text.className = 'mtext';
   text.textContent = m.text ?? '';
-  body.append(name, when, text);
+  body.append(head, text);
   row.append(img, body);
   return row;
 }
@@ -393,11 +402,13 @@ function noteEl(t) { const e = document.createElement('div'); e.className = 'not
 
 async function send() {
   const text = $('text').value.trim();
-  if (!text || !activeChapter || !PLAYER) return;
+  if (!text || !activeRoom || !PLAYER) return;
   $('send').disabled = true;
   try {
-    await addDoc(collection(db, MSG_COL, activeChapter.id, 'msgs'), {
-      pid, name: PLAYER.name || pid, text, chapter: activeChapter.num, ts: serverTimestamp()
+    await addDoc(collection(db, MSG_COL), {
+      pid, name: PLAYER.name || pid, text,
+      chapter: Number($('chap-select').value),
+      ts: serverTimestamp()
     });
     $('text').value = '';
   } catch (e) {
