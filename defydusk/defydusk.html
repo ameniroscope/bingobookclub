@@ -7,15 +7,15 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
 <style>
 :root{
-  --bg:#160a10;--panel:#2c1820;--copper:#996451;--copper-lt:#cfae83;--bronze:#7a5560;
+  --bg:#1a110d;--panel:#2a1d17;--copper:#a86a3e;--copper-lt:#cfae83;--bronze:#7d5a44;
   --steel:#9aa0a6;--text:#ebe0ba;--dim:#a08a7a;
 }
 *{box-sizing:border-box}
 body{
   margin:0;min-height:100vh;color:var(--text);font-family:'Courier New',Courier,monospace;font-size:16px;
   background:
-    radial-gradient(ellipse at 20% 0%,#402c34 0%,transparent 55%),
-    radial-gradient(ellipse at 90% 100%,#2c1820 0%,transparent 60%),
+    radial-gradient(ellipse at 20% 0%,#3b2a20 0%,transparent 55%),
+    radial-gradient(ellipse at 90% 100%,#2a1d17 0%,transparent 60%),
     repeating-linear-gradient(90deg,#00000022 0 1px,transparent 1px 7px),
     var(--bg);
 }
@@ -26,19 +26,19 @@ header::after{
   box-shadow:0 1px 0 #000,0 -1px 0 #ffffff14;border-radius:3px;
 }
 .club{font-family:Impact,sans-serif;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--bronze)}
-h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spacing:.06em;margin:.35rem 0 0;font-size:2.2rem;text-transform:uppercase;text-shadow:0 2px 0 #000,0 0 14px #99645144}
+h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spacing:.06em;margin:.35rem 0 0;font-size:2.2rem;text-transform:uppercase;text-shadow:0 2px 0 #000,0 0 14px #a86a3e44}
 .sub{color:var(--dim);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
 
 .wrap{max-width:1100px;margin:0 auto;padding:1rem 1rem 4rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:start}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}}
 
 .plate{
-  position:relative;background:linear-gradient(160deg,#402c34 0%,#341e24 45%,#220c13 100%);
+  position:relative;background:linear-gradient(160deg,#3b2a20 0%,#33221a 45%,#1f150f 100%);
   border:1px solid #000;box-shadow:inset 0 1px 0 #ffffff14,inset 0 -2px 0 #00000080,0 6px 18px #000a;border-radius:4px;padding:1.2rem;
 }
 .plate::before,.plate::after{
   content:'';position:absolute;width:7px;height:7px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#ecd9c0,#8a5a4a 60%,#2c1820);box-shadow:0 1px 1px #000;
+  background:radial-gradient(circle at 35% 35%,#ecd9c0,#8a5a3e 60%,#2a1d17);box-shadow:0 1px 1px #000;
 }
 .plate::before{top:6px;left:6px}.plate::after{top:6px;right:6px}
 
@@ -59,7 +59,7 @@ h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spa
 .marker .tag{
   position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;
   font-family:Impact,sans-serif;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--copper-lt);background:#120609;border:1px solid #000;padding:1px 5px;border-radius:2px;
+  color:var(--copper-lt);background:#130d0a;border:1px solid #000;padding:1px 5px;border-radius:2px;
 }
 
 /* faces */
@@ -68,11 +68,11 @@ h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spa
 .face:hover{transform:translateY(-4px)}
 .face .ring{
   width:112px;height:112px;border-radius:50%;padding:5px;
-  background:linear-gradient(145deg,#cfae83,#613b3c 45%,#2c1820);
+  background:linear-gradient(145deg,#cfae83,#5e3d2e 45%,#2a1d17);
   box-shadow:0 0 0 2px #000,0 6px 14px #000b;
 }
-.face img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #000;background:#120609;display:block}
-.face:hover .ring{box-shadow:0 0 0 2px #000,0 0 22px #99645188}
+.face img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #000;background:#130d0a;display:block}
+.face:hover .ring{box-shadow:0 0 0 2px #000,0 0 22px #a86a3e88}
 .face .pname{margin-top:.6rem;font-family:Impact,sans-serif;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:var(--copper-lt)}
 .face .pmeta{font-size:.72rem;color:var(--dim);letter-spacing:.06em}
 
@@ -83,7 +83,7 @@ h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spa
 .footer::before,.footer::after{content:'✦';margin:0 .8rem;color:var(--rust,#7a3a1a)}
 
 /* home button, same as the other book pages */
-.home-btn{position:fixed;bottom:1.2rem;left:1.2rem;z-index:20;background:#220c13;color:#ebe0ba;border:1px solid #996451;
+.home-btn{position:fixed;bottom:1.2rem;left:1.2rem;z-index:20;background:#1f150f;color:#ebe0ba;border:1px solid #a86a3e;
   padding:.5rem .9rem;text-decoration:none;font-family:Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;box-shadow:0 3px 8px #000a}
 .home-btn:hover{border-color:#cfae83;color:#cfae83}
 </style>
@@ -102,7 +102,7 @@ h1{font-family:Impact,'Arial Black',sans-serif;color:var(--copper-lt);letter-spa
   <section class="plate">
     <div class="sec">The Map</div>
     <div class="map-wrap" id="map">
-      <img src="map.png" alt="Map of Defy the Dusk" onerror="this.parentNode.style.minHeight='260px';this.remove()" />
+      <img src="defydusk_map.png" alt="Map of Defy the Dusk" onerror="this.parentNode.style.minHeight='260px';this.remove()" />
     </div>
     <div class="map-hint">Drag your face along the map to update your progress</div>
   </section>
@@ -137,7 +137,7 @@ const firebaseConfig = {
 };
 const db = getFirestore(initializeApp(firebaseConfig));
 
-const PROGRESS_COL = 'defydusk_progress';   // one doc per reader: { mapX, mapY, chapter }
+const PROGRESS_COL = 'defydusk_bingo';   // same naming as Onyx Storm: one doc per reader: { mapPos, chapterProgress, mapX, mapY }
 
 // The four readers (pid matches ../pdp_<pid>.png and the accessCodes doc id)
 const READERS = [
@@ -212,15 +212,15 @@ function place(pid, data) {
   const m = markers[pid];
   if (!m) return;
   const off = OFFSET[m.idx];
-  if (data.chapter != null && POS[data.chapter]) {
-    m.el.style.left = (POS[data.chapter].x + off.x) + '%';
-    m.el.style.top  = (POS[data.chapter].y + off.y) + '%';
+  if (data.mapPos != null && POS[data.mapPos]) {
+    m.el.style.left = (POS[data.mapPos].x + off.x) + '%';
+    m.el.style.top  = (POS[data.mapPos].y + off.y) + '%';
   } else if (data.mapX != null) {
     m.el.style.left = data.mapX + '%';
     m.el.style.top  = data.mapY + '%';
   }
-  m.tag.textContent = data.chapter != null
-    ? (data.chapter >= 75 ? 'Epilogue' : `Ch ${data.chapter}`)
+  m.tag.textContent = data.mapPos != null
+    ? (data.mapPos >= 75 ? 'Epilogue' : `Ch ${data.mapPos}`)
     : READERS[m.idx].name;
 }
 
@@ -247,7 +247,7 @@ function attachDrag(el, pid) {
     const p = pointToPct(e.clientX, e.clientY);
     const ch = nearestChapter(p.x, p.y);
     const data = { mapX: +p.x.toFixed(2), mapY: +p.y.toFixed(2) };
-    if (ch != null) data.chapter = ch;   // chapter drives room unlocking
+    if (ch != null) { data.mapPos = ch; data.chapterProgress = ch; }   // same fields as Onyx Storm
     try {
       await setDoc(doc(db, PROGRESS_COL, pid), data, { merge: true });
     } catch (err) {
